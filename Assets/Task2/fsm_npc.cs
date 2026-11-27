@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class fsm_npc
+public class fsm_npc : MonoBehaviour
 {
     
 }
