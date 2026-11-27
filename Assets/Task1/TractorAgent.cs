@@ -8,7 +8,7 @@ public class TractorAgent : MonoBehaviour
     public float steerForce = 12f;
     public float viewRadius = 15f;
     public float viewAngle = 120f;
-    public float harvestRange = 1.5f;
+    public float harvestRange = 1f;
     public LayerMask obstacleLayer;
     public LayerMask cropLayer;
     public int cropsHarvested;
@@ -22,7 +22,7 @@ public class TractorAgent : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
-    void Update()
+    void FixedUpdate()
     {
         Sense();
         Act(Think());
