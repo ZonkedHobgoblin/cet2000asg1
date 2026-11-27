@@ -14,9 +14,13 @@ public class TractorAgent : MonoBehaviour
 
     void Update()
     {
+        Act(Think());
     }
 
-    void Think
+    Vector3 Think()
+    {
+        return Vector3.forward * maxSPeed;
+    }
 
     void Act(Vector3 steering)
     {
