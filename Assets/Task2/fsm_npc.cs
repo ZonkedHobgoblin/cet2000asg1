@@ -60,7 +60,17 @@ public class fsm_npc : MonoBehaviour
             toTarget.y = 0;
             float dist = toTarget.magnitude;
 
-            if Vector3
+            if (Vector3.Angle(transform.forward, toTarget.normalize) < viewAngle * 0.5f)
+            {
+                if (!Physics.Raycast(transform.position, toTarget.nomrlaized, dist, obstacleLayer))
+                {
+                    if (dist < closestDist)
+                    {
+                        closestDist = dist;
+                        currentTarget = c.transform;
+                    }
+                }
+            }
         }
     }
 
