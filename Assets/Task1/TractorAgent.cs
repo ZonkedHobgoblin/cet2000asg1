@@ -133,7 +133,7 @@ public class TractorAgent : MonoBehaviour
             Collider[] inRange = Physics.OverlapSphere(transform.position, harvestRange, cropLayer);
             foreach (Collider c in inRange)
             {
-                Destroy(targetCrop.gameObject);
+                Destroy(c.gameObject);
                 cropsHarvested++;
             }
             targetCrop = null;
