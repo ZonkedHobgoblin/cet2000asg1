@@ -1,4 +1,5 @@
 // Asg 1 Task 1 | CET2000
+using System;
 using UnityEngine;
 
 public class TractorAgent : MonoBehaviour
@@ -12,7 +13,8 @@ public class TractorAgent : MonoBehaviour
     public LayerMask cropLayer;
     public int cropsHarvested;
 
-    private Transform targetCropPos;
+    private bool shouldHarvest;
+    private Transform targetCrop;
     private Rigidbody rb;
 
     void Start()
@@ -28,7 +30,7 @@ public class TractorAgent : MonoBehaviour
 
     void Sense()
     {
-        targetCropPos = null;
+        targetCrop = null;
         float closestDist = Mathf.Infinity;
 
         // grab nearby crops and loop through each and check occlusion/in fov
@@ -45,7 +47,7 @@ public class TractorAgent : MonoBehaviour
                     if (dist < closestDist)
                     {
                         closestDist = dist;
-                        targetCropPos = c.transform;
+                        targetCrop = c.transform;
                     }
                 }
             }
@@ -54,7 +56,18 @@ public class TractorAgent : MonoBehaviour
 
     Vector3 Think()
     {
-        return Vector3.forward * maxSPeed;
+        shouldHarvest = false;
+        if (targetCrop != null)
+        {
+            if (Vector3.Distance(transform.position, targetCrop.position) <= harvestRange)
+            {
+                shouldHarvest = true;
+                return Vector3.zero;
+            }
+            return ((targetCrop.position - transform.position).normalized * maxSPeed) - rb.linearVelocity;
+        }
+
+        return Vector3.zero;
     }
 
     void Act(Vector3 steering)
@@ -70,6 +83,14 @@ public class TractorAgent : MonoBehaviour
         if (rb.linearVelocity.sqrMagnitude > 0.1f)
         {
             transform.forward = rb.linearVelocity.normalized;
+        }
+
+        if (shouldHarvest)
+        {
+            Destroy(targetCrop.gameObject);
+            cropsHarvested++;
+            targetCrop = null;
+            shouldHarvest = false;
         }
     }
 }
