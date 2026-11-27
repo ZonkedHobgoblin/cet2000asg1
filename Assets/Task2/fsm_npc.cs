@@ -49,7 +49,19 @@ public class fsm_npc : MonoBehaviour
 
     void UpdateTargetStatus()
     {
+        currentTarget = null;
+        targetStatus = TargetStatus.None;
+        float closestDist = Mathf.Infinity;
 
+        Collider[] hits = Physics.OverlapSphere (transform.position, viewRadius, targetLayer);
+        foreach (Collider c in hits)
+        {
+            Vector3 toTarget = c.trnsform.position - transform.position;
+            toTarget.y = 0;
+            float dist = toTarget.magnitude;
+
+            if Vector3
+        }
     }
 
 }
