@@ -3,9 +3,17 @@ using UnityEngine;
 
 public class TractorAgent : MonoBehaviour
 {
-    private Rigidbody rb;
     public float maxSPeed = 6f;
     public float steerForce = 12f;
+    public float viewRadius = 15f;
+    public float viewAngle = 120f;
+    public float harvestRange = 1.5f;
+    public LayerMask obstacleMask;
+    public LayerMask cropMask;
+    public int cropsHarvested;
+
+    private Transform targetCropPos;
+    private Rigidbody rb;
 
     void Start()
     {
@@ -14,7 +22,17 @@ public class TractorAgent : MonoBehaviour
 
     void Update()
     {
+        Sense();
         Act(Think());
+    }
+
+    void Sense()
+    {
+        targetCropPos = null;
+        float closestDist = Mathf.Infinity;
+
+        // grab nearby crops and loop through each and check
+
     }
 
     Vector3 Think()
