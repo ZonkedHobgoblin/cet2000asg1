@@ -39,6 +39,15 @@ public class fsm_npc : MonoBehaviour
     {
         UpdateTargetStatus();
 
+        switch (currentState)
+        {
+            case NPCState.Idle: HandleIdle; break;
+            case NPCState.Patrol: HandlePatrol; break;
+            case NPCState.Chase: HandleChase; break;
+            case NPCState.Search: HandleSearch; break;
+            case NPCState.Attack: HandleAttack; break;
+        }
+
     }
 
     void SwitchState(NPCState nextState)
@@ -72,6 +81,11 @@ public class fsm_npc : MonoBehaviour
                 }
             }
         }
+    }
+
+    void MoveTowards(Vector3 targetPos, float speed)
+    {
+        Vector3 dir = targetPos - transform.position;
     }
 
 }
