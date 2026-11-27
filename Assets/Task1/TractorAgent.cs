@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class TractorAgent : MonoBehaviour
 {
-    public float maxSPeed = 6f;
+    public float maxSpeed = 6f;
     public float steerForce = 12f;
     public float viewRadius = 15f;
     public float viewAngle = 120f;
@@ -12,6 +12,9 @@ public class TractorAgent : MonoBehaviour
     public LayerMask obstacleLayer;
     public LayerMask cropLayer;
     public int cropsHarvested;
+    public float obstacleRayDist = 4f;
+    public float seekWeight = 1f;
+    public float wanderWeight = 0.5f;
 
     private bool shouldHarvest;
     private Transform targetCrop;
@@ -64,7 +67,7 @@ public class TractorAgent : MonoBehaviour
                 shouldHarvest = true;
                 return Vector3.zero;
             }
-            return ((targetCrop.position - transform.position).normalized * maxSPeed) - rb.linearVelocity;
+            return ((targetCrop.position - transform.position).normalized * maxSpeed) - rb.linearVelocity;
         }
 
         return Vector3.zero;
@@ -75,9 +78,9 @@ public class TractorAgent : MonoBehaviour
         // add force & speed cap & face move dir
         rb.AddForce(Vector3.ClampMagnitude(steering, steerForce), ForceMode.Acceleration);
 
-        if (rb.linearVelocity.magnitude > maxSPeed)
+        if (rb.linearVelocity.magnitude > maxSpeed)
         {
-            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSPeed);
+            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed);
         }
 
         if (rb.linearVelocity.sqrMagnitude > 0.1f)
