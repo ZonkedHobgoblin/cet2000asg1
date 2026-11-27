@@ -1,5 +1,4 @@
 // Asg 1 Task 1 | CET2000
-using System;
 using UnityEngine;
 
 public class TractorAgent : MonoBehaviour
@@ -65,7 +64,7 @@ public class TractorAgent : MonoBehaviour
         foreach (float angle in angles)
         {
             Vector3 rayDir = Quaternion.Euler(0, angle, 0) * transform.forward;
-            if (Physics.Raaycast(transform.position, rayDir, out RaycastHit hit, obstacleRayDist, obstacleLayer))
+            if (Physics.Raycast(transform.position, rayDir, out RaycastHit hit, obstacleRayDist, obstacleLayer))
             {
                 float urgency = 1f - (hit.distance / obstacleRayDist);
                 avoidDir += hit.normal * urgency;
@@ -77,6 +76,7 @@ public class TractorAgent : MonoBehaviour
     Vector3 Think()
     {
         shouldHarvest = false;
+        Vector3 primarySteer = Vector3.zero;
         if (targetCrop != null)
         {
             if (Vector3.Distance(transform.position, targetCrop.position) <= harvestRange)
@@ -84,10 +84,17 @@ public class TractorAgent : MonoBehaviour
                 shouldHarvest = true;
                 return Vector3.zero;
             }
-            return ((targetCrop.position - transform.position).normalized * maxSpeed) - rb.linearVelocity;
+
+            primarySteer = (((targetCrop.position - transform.position).normalized * maxSpeed) - rb.linearVelocity) * seekWeight;
+            return primarySteer;
+            // return ((targetCrop.position - transform.position).normalized * maxSpeed) - rb.linearVelocity;
         }
 
-        return Vector3.zero;
+        else
+        {
+            wanderDir = Quaternion.Euler(0, Random.Range(-15f, 15f), 0) * wanderDir;
+            primarySteer = ((wanderDir.normalized * (maxSpeedSpeed * 0.7f)) - rb.linearVelocity) * wanderWeight;
+        }
     }
 
     void Act(Vector3 steering)
