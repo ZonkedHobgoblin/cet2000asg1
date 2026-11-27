@@ -8,8 +8,8 @@ public class TractorAgent : MonoBehaviour
     public float viewRadius = 15f;
     public float viewAngle = 120f;
     public float harvestRange = 1.5f;
-    public LayerMask obstacleMask;
-    public LayerMask cropMask;
+    public LayerMask obstacleLayer;
+    public LayerMask cropLayer;
     public int cropsHarvested;
 
     private Transform targetCropPos;
@@ -32,7 +32,7 @@ public class TractorAgent : MonoBehaviour
         float closestDist = Mathf.Infinity;
 
         // grab nearby crops and loop through each and check
-
+        Collider[] crops = Physics.OverlapSphere(transform.position, viewRadius, cropLayer);
     }
 
     Vector3 Think()
