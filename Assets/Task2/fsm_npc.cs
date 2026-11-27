@@ -23,4 +23,17 @@ public class fsm_npc : MonoBehaviour
     public LayerMask targetLayer;
     public LayerMask obstacleLayer;
 
+
+    private int currentWaypoint = 0;
+    private float stateTimer = 0f;
+    private Transform currentTarget;
+    private Vector3 lastKnownPos;
+
+    private void OnGUI()
+    {
+        // display status on screen
+        GUI.Label(new Rect(10, 10, 300, 30), $"State: {currentState} | Target: {targetStatus}");
+    }
+
+
 }
