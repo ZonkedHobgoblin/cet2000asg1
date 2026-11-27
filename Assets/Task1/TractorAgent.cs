@@ -3,17 +3,17 @@ using UnityEngine;
 
 public class TractorAgent : MonoBehaviour
 {
-    public float maxSpeed = 6f;
+    public float maxSpeed = 4f;
     public float steerForce = 12f;
     public float viewRadius = 15f;
-    public float viewAngle = 120f;
-    public float harvestRange = 1.5f;
+    public float viewAngle = 170f;
+    public float harvestRange = 2f;
     public LayerMask obstacleLayer;
     public LayerMask cropLayer;
     public int cropsHarvested;
     public float obstacleRayDist = 4f;
     public float seekWeight = 1f;
-    public float wanderWeight = 0.5f;
+    public float wanderWeight = 0.6f;
     public float avoidWeight = 2.5f;
 
     private bool shouldHarvest;
