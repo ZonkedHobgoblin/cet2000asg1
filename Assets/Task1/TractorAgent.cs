@@ -26,7 +26,7 @@ public class TractorAgent : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        wanderDir = transform.forwrd;
+        wanderDir = transform.forward;
     }
 
     void FixedUpdate()
@@ -58,6 +58,13 @@ public class TractorAgent : MonoBehaviour
                     }
                 }
             }
+        }
+
+        // check for obstacles
+        float[] angles = { 0f, -35f, 35f };
+        foreach (float angle in angles)
+        {
+            Vector3 rayDir = Quaternion.Euler(0, angle, 0) * transform.forward;
         }
     }
 
