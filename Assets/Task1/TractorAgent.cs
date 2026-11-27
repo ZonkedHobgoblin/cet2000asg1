@@ -15,14 +15,18 @@ public class TractorAgent : MonoBehaviour
     public float obstacleRayDist = 4f;
     public float seekWeight = 1f;
     public float wanderWeight = 0.5f;
+    public float avoidWeight = 2.5f;
 
     private bool shouldHarvest;
     private Transform targetCrop;
     private Rigidbody rb;
+    private Vector3 avoidDir;
+    private Vector3 wanderDir;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        wanderDir = transform.forwrd;
     }
 
     void FixedUpdate()
