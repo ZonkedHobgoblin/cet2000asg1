@@ -62,7 +62,7 @@ public class fsm_npc : MonoBehaviour
         targetStatus = TargetStatus.None;
         float closestDist = Mathf.Infinity;
 
-        Collider[] hits = Physics.OverlapSphere (transform.position, viewRadius, targetLayer);
+        Collider[] hits = Physics.OverlapSphere(transform.position, viewRadius, targetLayer);
         foreach (Collider c in hits)
         {
             Vector3 toTarget = c.transform.position - transform.position;
@@ -129,6 +129,18 @@ public class fsm_npc : MonoBehaviour
             currentWaypoint = (currentWaypoint + 1) % patrolPoints.Length;
             SwitchState(NPCState.Idle);
         }
+    }
+
+    void HandleSearch()
+    {
+        if (targetStatus != TargetStatus.None)
+        {
+            SwitchState(NPCState.Chase);
+            return;
+        }
+
+        MoveTowards(lastKnownPos, patrolSpeed);
+        stateTimer += Time.deltaTime;
     }
 
 }
