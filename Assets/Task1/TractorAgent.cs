@@ -45,9 +45,10 @@ public class TractorAgent : MonoBehaviour
     void Sense()
     {
         targetCrop = null;
+        avoidDir = Vector3.zero;
         float closestDist = Mathf.Infinity;
 
-        // grab nearby crops and loop through each and check occlusion/in fov
+        // grab nearby crops and loop through each and check occlusion/in field of view
         Collider[] crops = Physics.OverlapSphere(transform.position, viewRadius, cropLayer);
         foreach (Collider c in crops)
         {
@@ -128,6 +129,7 @@ public class TractorAgent : MonoBehaviour
 
         if (shouldHarvest)
         {
+            // harvests crops in range when one is targeted in the harvest range
             Collider[] inRange = Physics.OverlapSphere(transform.position, harvestRange, cropLayer);
             foreach (Collider c in inRange)
             {
@@ -141,6 +143,7 @@ public class TractorAgent : MonoBehaviour
 
     void OnDisable()
     {
+        // output overall stats
         float distPerCrop = cropsHarvested > 0 ? distanceTravelled / cropsHarvested : 0f;
         Debug.Log($"Crops: {cropsHarvested} | Distance: {distanceTravelled:F2}m | Dist/Crop: {distPerCrop:F2}m");
     }
