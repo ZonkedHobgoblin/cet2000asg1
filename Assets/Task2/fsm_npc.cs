@@ -56,13 +56,13 @@ public class fsm_npc : MonoBehaviour
         Collider[] hits = Physics.OverlapSphere (transform.position, viewRadius, targetLayer);
         foreach (Collider c in hits)
         {
-            Vector3 toTarget = c.trnsform.position - transform.position;
+            Vector3 toTarget = c.transform.position - transform.position;
             toTarget.y = 0;
             float dist = toTarget.magnitude;
 
-            if (Vector3.Angle(transform.forward, toTarget.normalize) < viewAngle * 0.5f)
+            if (Vector3.Angle(transform.forward, toTarget.normalized) < viewAngle * 0.5f)
             {
-                if (!Physics.Raycast(transform.position, toTarget.nomrlaized, dist, obstacleLayer))
+                if (!Physics.Raycast(transform.position, toTarget.normalized, dist, obstacleLayer))
                 {
                     if (dist < closestDist)
                     {
