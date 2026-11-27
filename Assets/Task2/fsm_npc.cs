@@ -94,4 +94,21 @@ public class fsm_npc : MonoBehaviour
         }
     }
 
+    // handles each state behavior
+
+    void HandleIdle()
+    {
+        if (targetStatus != TargetStatus.None)
+        {
+            SwitchState(NPCState.Chase);
+            return;
+        }
+
+        stateTimer += Time.deltaTime;
+        if (stateTimer > idleDuration)
+        {
+            SwitchState(NPCState.Patrol);
+        }
+    }
+
 }
