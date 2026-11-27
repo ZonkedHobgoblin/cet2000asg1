@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class fsm_npc : MonoBehaviour
 {
-    public enum NPCState {  Idle, Patrol, Chase, Search, Attack }
+    public enum NPCState { Idle, Patrol, Chase, Search, Attack }
     public enum TargetStatus { None, Visible, Lost }
 
     [Header("States")]
@@ -35,5 +35,21 @@ public class fsm_npc : MonoBehaviour
         GUI.Label(new Rect(10, 10, 300, 30), $"State: {currentState} | Target: {targetStatus}");
     }
 
+    void Update()
+    {
+        UpdateTargetStatus();
+
+    }
+
+    void SwitchState(NPCState nextState)
+    {
+        currentState = nextState;
+        stateTimer = 0f;
+    }
+
+    void UpdateTargetStatus()
+    {
+
+    }
 
 }
