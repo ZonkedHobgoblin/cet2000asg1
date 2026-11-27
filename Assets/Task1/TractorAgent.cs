@@ -65,7 +65,13 @@ public class TractorAgent : MonoBehaviour
         foreach (float angle in angles)
         {
             Vector3 rayDir = Quaternion.Euler(0, angle, 0) * transform.forward;
+            if (Physics.Raaycast(transform.position, rayDir, out RaycastHit hit, obstacleRayDist, obstacleLayer))
+            {
+                float urgency = 1f - (hit.distance / obstacleRayDist);
+                avoidDir += hit.normal * urgency;
+            }
         }
+        avoidDir.y = 0;
     }
 
     Vector3 Think()
