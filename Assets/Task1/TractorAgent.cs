@@ -31,8 +31,25 @@ public class TractorAgent : MonoBehaviour
         targetCropPos = null;
         float closestDist = Mathf.Infinity;
 
-        // grab nearby crops and loop through each and check
+        // grab nearby crops and loop through each and check occlusion/in fov
         Collider[] crops = Physics.OverlapSphere(transform.position, viewRadius, cropLayer);
+        foreach (Collider c in crops)
+        {
+            Vector3 dir = (c.transform.position - transform.position).normalized;
+            float dist = Vector3.Distance(transform.position, c.transform.position);
+
+            if (Vector3.Angle(transform.forward, dir) < viewAngle * 0.5f)
+            {
+                if (!Physics.Raycast(transform.position, dir, dist, obstacleLayer))
+                {
+                    if (dist < closestDist)
+                    {
+                        closestDist = dist;
+                        targetCropPos = c.transform;
+                    }
+                }
+            }
+        }
     }
 
     Vector3 Think()
