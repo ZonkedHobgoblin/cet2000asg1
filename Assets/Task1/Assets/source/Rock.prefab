@@ -60,6 +60,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 6894615500610748515, guid: 8fb25063c6297f14796d7174a67dc057, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6894615500610748515, guid: 8fb25063c6297f14796d7174a67dc057, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6894615500610748515, guid: 8fb25063c6297f14796d7174a67dc057, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 264264944053344444, guid: 8fb25063c6297f14796d7174a67dc057, type: 3}

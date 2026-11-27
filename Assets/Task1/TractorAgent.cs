@@ -7,7 +7,7 @@ public class TractorAgent : MonoBehaviour
     public float steerForce = 12f;
     public float viewRadius = 15f;
     public float viewAngle = 120f;
-    public float harvestRange = 1f;
+    public float harvestRange = 1.5f;
     public LayerMask obstacleLayer;
     public LayerMask cropLayer;
     public int cropsHarvested;
@@ -86,15 +86,19 @@ public class TractorAgent : MonoBehaviour
             }
 
             primarySteer = (((targetCrop.position - transform.position).normalized * maxSpeed) - rb.linearVelocity) * seekWeight;
-            return primarySteer;
             // return ((targetCrop.position - transform.position).normalized * maxSpeed) - rb.linearVelocity;
         }
 
         else
         {
             wanderDir = Quaternion.Euler(0, Random.Range(-15f, 15f), 0) * wanderDir;
-            primarySteer = ((wanderDir.normalized * (maxSpeedSpeed * 0.7f)) - rb.linearVelocity) * wanderWeight;
+            primarySteer = ((wanderDir.normalized * (maxSpeed * 0.7f)) - rb.linearVelocity) * wanderWeight;
         }
+        
+        Vector3 avoidSteer = avoidDir.normalized * maxSpeed * avoidWeight;
+        Vector3 totalSteer = primarySteer + avoidSteer;
+        totalSteer.y = 0;
+        return totalSteer;
     }
 
     void Act(Vector3 steering)
