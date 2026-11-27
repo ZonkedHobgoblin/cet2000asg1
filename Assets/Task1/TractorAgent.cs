@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class TractorAgent : MonoBehaviour
 {
-    public float maxSpeed = 4f;
-    public float steerForce = 25f;
+    public float maxSpeed = 6f;
+    public float steerForce = 30f;
     public float viewRadius = 15f;
     public float viewAngle = 170f;
     public float harvestRange = 2f;
@@ -14,24 +14,32 @@ public class TractorAgent : MonoBehaviour
     public float obstacleRayDist = 4f;
     public float seekWeight = 2f;
     public float wanderWeight = 0.6f;
-    public float avoidWeight = 2.5f;
+    public float avoidWeight = 2f;
+    public float distanceTravelled;
+    public int speed;
 
     private bool shouldHarvest;
     private Transform targetCrop;
     private Rigidbody rb;
     private Vector3 avoidDir;
     private Vector3 wanderDir;
+    private Vector3 lastPosition;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         wanderDir = transform.forward;
+        lastPosition = transform.position;
     }
 
     void FixedUpdate()
     {
         Sense();
         Act(Think());
+
+        distanceTravelled += Vector3.Distance(transform.position, lastPosition);
+        lastPosition = transform.position;
+        speed = Mathf.RoundToInt(rb.linearVelocity.magnitude);
     }
 
     void Sense()
@@ -129,5 +137,11 @@ public class TractorAgent : MonoBehaviour
             targetCrop = null;
             shouldHarvest = false;
         }
+    }
+
+    void OnDisable()
+    {
+        float distPerCrop = cropsHarvested > 0 ? distanceTravelled / cropsHarvested : 0f;
+        Debug.Log($"Crops: {cropsHarvested} | Distance: {distanceTravelled:F2}m | Dist/Crop: {distPerCrop:F2}m");
     }
 }
