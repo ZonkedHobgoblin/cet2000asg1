@@ -4,7 +4,7 @@ using UnityEngine;
 public class TractorAgent : MonoBehaviour
 {
     public float maxSpeed = 4f;
-    public float steerForce = 12f;
+    public float steerForce = 20f;
     public float viewRadius = 15f;
     public float viewAngle = 170f;
     public float harvestRange = 2f;
