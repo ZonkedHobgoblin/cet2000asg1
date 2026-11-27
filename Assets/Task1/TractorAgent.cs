@@ -4,7 +4,7 @@ using UnityEngine;
 public class TractorAgent : MonoBehaviour
 {
     public float maxSpeed = 4f;
-    public float steerForce = 20f;
+    public float steerForce = 25f;
     public float viewRadius = 15f;
     public float viewAngle = 170f;
     public float harvestRange = 2f;
@@ -12,7 +12,7 @@ public class TractorAgent : MonoBehaviour
     public LayerMask cropLayer;
     public int cropsHarvested;
     public float obstacleRayDist = 4f;
-    public float seekWeight = 1f;
+    public float seekWeight = 2f;
     public float wanderWeight = 0.6f;
     public float avoidWeight = 2.5f;
 
@@ -71,6 +71,8 @@ public class TractorAgent : MonoBehaviour
             }
         }
         avoidDir.y = 0;
+        if (targetCrop != null)
+            Debug.DrawLine(transform.position, targetCrop.position, Color.green);
     }
 
     Vector3 Think()
