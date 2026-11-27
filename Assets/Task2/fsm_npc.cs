@@ -111,4 +111,17 @@ public class fsm_npc : MonoBehaviour
         }
     }
 
+    void HandlePatrol()
+    {
+        if (targetStatus != TargetStatus.None)
+        {
+            SwitchState(NPCState.Chase);
+            return;
+        }
+
+        if (patrolPoints.Length == 0) return;
+
+        Vector3
+    }
+
 }
