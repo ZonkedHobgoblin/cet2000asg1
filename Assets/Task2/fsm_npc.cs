@@ -86,6 +86,12 @@ public class fsm_npc : MonoBehaviour
     void MoveTowards(Vector3 targetPos, float speed)
     {
         Vector3 dir = targetPos - transform.position;
+        dir.y = 0;
+        if (dir.sqrMagnitude > 0.01f)
+        {
+            transform.forward = dir.normalized;
+            transform.position += dir.normalized * speed * Time.deltaTime;
+        }
     }
 
 }
