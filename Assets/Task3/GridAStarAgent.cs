@@ -168,5 +168,16 @@ public class GridAStarAgent : MonoBehaviour
                 transform.position += dir.normalized * moveSpeed * Time.deltaTime;
             }
         }
+
+    }
+    void OnDrawGizmos()
+    {
+        if (currentPath == null || currentPath.Count < 2) return;
+
+        Gizmos.color = Color.cyan;
+        for (int i = 0; i < currentPath.Count - 1; i++)
+        {
+            Gizmos.DrawLine(currentPath[i], currentPath[i + 1]);
+        }
     }
 }
