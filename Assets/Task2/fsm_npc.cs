@@ -141,6 +141,21 @@ public class fsm_npc : MonoBehaviour
 
         MoveTowards(lastKnownPos, patrolSpeed);
         stateTimer += Time.deltaTime;
+
+        if (stateTimer >= searchDuration)
+        {
+            SwitchState(NPCState.Patrol);
+        }
+    }
+
+    void HandleAttack()
+    {
+        if (currentTarget != null)
+        {
+            Destroy(currentTarget.gameObject);
+        }
+        
+        SwitchState(NPCState.Patrol);
     }
 
 }
