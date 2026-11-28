@@ -52,6 +52,10 @@ public class GridAStarAgent : MonoBehaviour
     List<Vector3> FindPath(Vector2Int startPos, Vector2Int goalPos)
     {
         Stopwatch sw = Stopwatch.StartNew();
-        int nodesExpaned
+        int nodesExpanded = 0;
+
+        List<Node> openList = new List<Node>();
+        HashSet<Vector2Int> closedSet = new HashSet<Vector2Int>();
+        Dictionary<Vector2Int, Node> allNodes = new Dictionary<Vector2Int, Node>();
     }
 }
