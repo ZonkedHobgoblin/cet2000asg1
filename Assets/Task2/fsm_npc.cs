@@ -200,6 +200,9 @@ public class fsm_npc : MonoBehaviour
             Gizmos.color = Color.green;
             Gizmos.DrawLine(transform.position, currentTarget.position);
         }
+
+        if (currentState == NPCState.Patrol && patrolPoints.Length > 0)
+            Debug.DrawLine(transform.position, patrolPoints[currentWaypoint].position, Color.green);
     }
 
 }
