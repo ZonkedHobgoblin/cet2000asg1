@@ -74,7 +74,7 @@ public class GridAStarAgent : MonoBehaviour
                 if (openList[i].FCost < current.FCost || (openList[i].FCost == current.FCost && openList[i].hCost < current.hCost))
                 {
                     current = openList[i];
-                
+
                 }
             }
 
@@ -117,15 +117,26 @@ public class GridAStarAgent : MonoBehaviour
                     }
                 }
             }
+        }
 
-            sw.Stop();
-            UnityEngine.Debug.Log($"{heuristic} found no path, nodes expaneded: {nodesExpanded}, time taken: {sw.ElapsedMilliseconds}ms");
-            return new List<Vector3>();
+        sw.Stop();
+        UnityEngine.Debug.Log($"{heuristic} found no path, nodes expaneded: {nodesExpanded}, time taken: {sw.ElapsedMilliseconds}ms");
+        return new List<Vector3>();
         }
 
         List<Vector3> RetracePath(Node endNode)
         {
+            List<Vector3> path = new List<Vector3>();
+            Node current = endNode;
+            
+            while (current != null)
+            {
+                path.Add(GridToWorld(current.pos));
+                current = current.parent;
+            }
 
+            path.Reverse();
+            return path;
         }
     }
 }
