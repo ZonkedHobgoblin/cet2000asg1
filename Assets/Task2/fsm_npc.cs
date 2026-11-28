@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEditor;
 
 public class fsm_npc : MonoBehaviour
 {
@@ -28,12 +29,6 @@ public class fsm_npc : MonoBehaviour
     private float stateTimer = 0f;
     private Transform currentTarget;
     private Vector3 lastKnownPos;
-
-    private void OnGUI()
-    {
-        // display status on screen
-        GUI.Label(new Rect(10, 10, 400, 100), $"State: {currentState} | Target: {targetStatus}");
-    }
 
     void Update()
     {
@@ -203,7 +198,16 @@ public class fsm_npc : MonoBehaviour
         }
 
         if (currentState == NPCState.Patrol && patrolPoints.Length > 0)
+        {
             Debug.DrawLine(transform.position, patrolPoints[currentWaypoint].position, Color.green);
+        }
+
+        #if UNITY_EDITOR
+                UnityEditor.Handles.Label(
+                    transform.position + Vector3.up * 2f,
+                    $"State: {currentState}\nTarget: {targetStatus}"
+                );
+        #endif
     }
 
 }
