@@ -3,7 +3,7 @@ using UnityEngine;
 public class fsm_npc : MonoBehaviour
 {
     public enum NPCState { Idle, Patrol, Chase, Search, Attack }
-    public enum TargetStatus { None, Visible, Lost }
+    public enum TargetStatus { None, Visible, InAttackRange }
 
     [Header("States")]
     public NPCState currentState = NPCState.Patrol;
@@ -32,7 +32,7 @@ public class fsm_npc : MonoBehaviour
     private void OnGUI()
     {
         // display status on screen
-        GUI.Label(new Rect(10, 10, 300, 30), $"State: {currentState} | Target: {targetStatus}");
+        GUI.Label(new Rect(10, 10, 400, 100), $"State: {currentState} | Target: {targetStatus}");
     }
 
     void Update()
@@ -41,11 +41,11 @@ public class fsm_npc : MonoBehaviour
 
         switch (currentState)
         {
-            case NPCState.Idle: HandleIdle; break;
-            case NPCState.Patrol: HandlePatrol; break;
-            case NPCState.Chase: HandleChase; break;
-            case NPCState.Search: HandleSearch; break;
-            case NPCState.Attack: HandleAttack; break;
+            case NPCState.Idle: HandleIdle(); break;
+            case NPCState.Patrol: HandlePatrol(); break;
+            case NPCState.Chase: HandleChase(); break;
+            case NPCState.Search: HandleSearch(); break;
+            case NPCState.Attack: HandleAttack(); break;
         }
 
     }
@@ -80,6 +80,12 @@ public class fsm_npc : MonoBehaviour
                     }
                 }
             }
+        }
+
+        if (currentTarget != null)
+        {
+            lastKnownPos = currentTarget.position;
+            targetStatus = (closestDist <= attackRange) ? TargetStatus.InAttackRange : TargetStatus.Visible;
         }
     }
 
@@ -156,6 +162,23 @@ public class fsm_npc : MonoBehaviour
         }
         
         SwitchState(NPCState.Patrol);
+    }
+
+    void HandleChase()
+    {
+        if (targetStatus == TargetStatus.InAttackRange)
+        {
+            SwitchState(NPCState.Attack);
+            return;
+        }
+
+        if (targetStatus == TargetStatus.None)
+        {
+            SwitchState(NPCState.Search);
+            return;
+        }
+
+        MoveTowards(currentTarget.position, chaseSpeed);
     }
 
 }
