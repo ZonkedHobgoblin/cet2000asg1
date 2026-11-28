@@ -86,8 +86,8 @@ public class GridAStarAgent : MonoBehaviour
             if (current.pos == goalPos)
             {
                 sw.Stop();
-                UnityEngine.Debug.Log($"{heuristic}, path legnth: {path.Count}, nodes expaneded: {nodesExpanded}, time taken: {sw.ElapsedMilliseconds:F3}ms");
                 List<Vector3> path = RetracePath(current); // to do retrace
+                UnityEngine.Debug.Log($"{heuristic}, path legnth: {path.Count}, nodes expaneded: {nodesExpanded}, time taken: {sw.ElapsedMilliseconds:F3}ms");
                 return path;
             }
 
