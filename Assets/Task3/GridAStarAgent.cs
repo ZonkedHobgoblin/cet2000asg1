@@ -44,7 +44,14 @@ public class GridAStarAgent : MonoBehaviour
         return heuristic switch
         {
             HeuristicType.Dijkstra => 0f,
-            HeuristicType.Manhattan => Mathf.Abs
-        }
+            HeuristicType.Manhattan => Mathf.Abs(a.x - b.x) + Mathf.Abs(a.y - b.y),
+            HeuristicType.Euclidean => Vector2Int.Distance(a, b)
+        };
+    }
+
+    List<Vector3> FindPath(Vector2Int startPos, Vector2Int goalPos)
+    {
+        Stopwatch sw = Stopwatch.StartNew();
+        int nodesExpaned
     }
 }
