@@ -150,5 +150,23 @@ public class GridAStarAgent : MonoBehaviour
             currentPath = FindPath(WorldToGrid(transform.position), WorldToGrid(target.position));
             pathIndex = 0;
         }
+
+        if (currentPath != null && pathIndex < currentPath.Count)
+        {
+            Vector3 nextPoint = currentPath[pathIndex];
+            Vector3 dir = nextPoint - transform.position;
+            dir.y = 0;
+
+            if (dir.magnitude < 0.2f)
+            {
+                pathIndex++;
+            }
+
+            else
+            {
+                transform.forward = dir.normalized;
+                transform.position += dir.normalized * moveSpeed * Time.deltaTime;
+            }
+        }
     }
 }
