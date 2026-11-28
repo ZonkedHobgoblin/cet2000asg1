@@ -57,5 +57,23 @@ public class GridAStarAgent : MonoBehaviour
         List<Node> openList = new List<Node>();
         HashSet<Vector2Int> closedSet = new HashSet<Vector2Int>();
         Dictionary<Vector2Int, Node> allNodes = new Dictionary<Vector2Int, Node>();
+
+        Node startNode = new Node(startPos) {  gCost = 0, hCost = GetHeuristic(startPos, goalPos) };
+        openList.Add(startNode);
+        allNodes[startPos] = startNode;
+
+        Vector2Int[] dirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+
+        while (openList.Count > 0)
+        {
+            Node current = openList[0];
+            for (int i = 1; i < openList.Count; i++)
+            {
+                if (openList[i].FCost < current.FCost || (openList[i].FCost == current.FCost && openList[i].hCost < current.hCost))
+                {
+                    current = openList[i];
+                }
+            }
+        }
     }
 }
