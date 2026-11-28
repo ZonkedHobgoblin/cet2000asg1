@@ -1,22 +1,19 @@
+// asg1 task 3 cet2000
+// to do comments
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Diagnostics;
-using Debug = UnityEngine.Debug;
 
 public class GridAStarAgent : MonoBehaviour
 {
     public enum HeuristicType { Manhattan, Euclidean, Dijkstra }
-
-    [Header("A* Settings")]
     public HeuristicType heuristic = HeuristicType.Manhattan;
     public Transform target;
     public LayerMask obstacleLayer;
     public int gridHeight = 20;
     public int gridWidth = 20;
     public float cellSize = 1f;
-
-    [Header("Movement/Replannning Settings")]
     public float moveSpeed = 5f;
     public float replanInterval = 0.5f;
 
@@ -34,11 +31,15 @@ public class GridAStarAgent : MonoBehaviour
         public Node(Vector2Int pos) => this.pos = pos;
     }
 
+
+
+
     Vector2Int WorldToGrid(Vector3 worldPos) => new Vector2Int(Mathf.RoundToInt(worldPos.x / cellSize), Mathf.RoundToInt(worldPos.z / cellSize));
     Vector3 GridToWorld(Vector2Int gridPos) => new Vector3(gridPos.x * cellSize, transform.position.y, gridPos.y * cellSize);
     bool InBounds(Vector2Int p) => p.x >= 0 && p.x < gridWidth && p.y >= 0 && p.y < gridHeight;
     bool IsWalkable(Vector2Int p) => InBounds(p) && !Physics.CheckSphere(GridToWorld(p), cellSize * 0.4f, obstacleLayer);
 
+    // switch between hueristics to easily compare
     float GetHeuristic(Vector2Int a, Vector2Int b)
     {
         return heuristic switch
@@ -57,6 +58,7 @@ public class GridAStarAgent : MonoBehaviour
         List<Node> openList = new List<Node>();
         HashSet<Vector2Int> closedSet = new HashSet<Vector2Int>();
         Dictionary<Vector2Int, Node> allNodes = new Dictionary<Vector2Int, Node>();
+        
 
         Node startNode = new Node(startPos) {  gCost = 0, hCost = GetHeuristic(startPos, goalPos) };
         openList.Add(startNode);
@@ -72,8 +74,58 @@ public class GridAStarAgent : MonoBehaviour
                 if (openList[i].FCost < current.FCost || (openList[i].FCost == current.FCost && openList[i].hCost < current.hCost))
                 {
                     current = openList[i];
+                
                 }
             }
+
+            //
+            openList.Remove(current);
+            closedSet.Add(current.pos);
+            nodesExpanded++;
+
+            if (current.pos == goalPos)
+            {
+                sw.Stop();
+                List<Vector3> path = RetracePath(current); // to do retrace
+                return path;
+            }
+
+            foreach (Vector2Int d in dirs)
+            {
+                Vector2Int neighbourPoos = current.pos + d;
+                if (closedSet.Contains(neighbourPoos) || !IsWalkable(neighbourPoos))
+                {
+                    continue;
+                }
+
+                float tentativeG = current.gCost + 1f;
+                if (!allNodes.TryGetValue(neighbourPoos, out Node neighbour))
+                {
+                    neighbour = new Node(neighbourPoos) { gCost = Mathf.Infinity };
+                    allNodes[neighbourPoos] = neighbour;
+                }
+
+                if (tentativeG < neighbour.gCost)
+                {
+
+                    neighbour.parent = current;
+                    neighbour.gCost = tentativeG;
+                    neighbour.hCost = GetHeuristic(neighbourPoos, goalPos);
+                    if (!openList.Contains(neighbour))
+                    {
+                        openList.Add(neighbour);
+                    }
+                }
+            }
+
+            sw.Stop();
+            UnityEngine.Debug.Log($"{heuristic} found no path, nodes expaneded: {nodesExpanded}, time taken: {sw.ElapsedMilliseconds}ms");
+            return new List<Vector3>();
+        }
+
+        List<Vector3> RetracePath(Node endNode)
+        {
+
         }
     }
 }
