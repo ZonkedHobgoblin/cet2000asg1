@@ -138,5 +138,17 @@ public class GridAStarAgent : MonoBehaviour
             path.Reverse();
             return path;
         }
+
+    void Update()
+    {
+        if (target == null) return;
+
+        replanTimer += Time.deltaTime;
+        if (replanTimer > 0)
+        {
+            replanTimer = 0f;
+            currentPath = FindPath(WorldToGrid(transform.position), WorldToGrid(target.position));
+            pathIndex = 0;
+        }
     }
 }
