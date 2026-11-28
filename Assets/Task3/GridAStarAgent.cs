@@ -1,4 +1,8 @@
+using NUnit.Framework;
 using UnityEngine;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Debug = UnityEngine.Debug;
 
 public class GridAStarAgent : MonoBehaviour
 {
@@ -10,4 +14,19 @@ public class GridAStarAgent : MonoBehaviour
     public LayerMask obstacleLayer;
     public int gridHeight = 20;
     public int gridWidth = 20;
+    public float cellSizze = 1f;
+
+    [Header("Movement/REPLAnning Settings")]
+    public float moveSpeed = 5f;
+    public float replanInterval = 0.5f;
+
+    private List<Vector3> currentPath = new List<Vector3>();
+    private int pathIndex = 0;
+    private float replanTimer = 0f;
+
+    class Node
+    {
+        public Vector2Int pos;
+        public float
+    }
 }

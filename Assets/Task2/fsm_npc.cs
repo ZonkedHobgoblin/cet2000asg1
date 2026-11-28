@@ -45,14 +45,17 @@ public class fsm_npc : MonoBehaviour
 
     }
 
+    // used to reset tiemrs
     void SwitchState(NPCState nextState)
     {
         currentState = nextState;
         stateTimer = 0f;
     }
 
+ 
     void UpdateTargetStatus()
     {
+        // updates the current target based on if its occluded and in the FOV/range
         currentTarget = null;
         targetStatus = TargetStatus.None;
         float closestDist = Mathf.Infinity;
@@ -84,6 +87,7 @@ public class fsm_npc : MonoBehaviour
         }
     }
 
+    // helper to move npc
     void MoveTowards(Vector3 targetPos, float speed)
     {
         Vector3 dir = targetPos - transform.position;
@@ -95,7 +99,8 @@ public class fsm_npc : MonoBehaviour
         }
     }
 
-    // handles each state behavior
+    
+    // handles each state's behavior VVVVVVVVVVVVVVVV
 
     void HandleIdle()
     {
@@ -179,7 +184,7 @@ public class fsm_npc : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        // draw FOV & attack range
+        // draw FOV & attack range, line to waypoint and display states as text
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, viewRadius);
 
