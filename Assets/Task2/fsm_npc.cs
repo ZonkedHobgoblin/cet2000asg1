@@ -128,6 +128,7 @@ public class fsm_npc : MonoBehaviour
         if (patrolPoints.Length == 0) return;
 
         Vector3 waypointPos = patrolPoints[currentWaypoint].position;
+        waypointPos.y = transform.position.y;
         MoveTowards(waypointPos, patrolSpeed);
 
         if (Vector3.Distance(transform.position, waypointPos) < 0.5f)
