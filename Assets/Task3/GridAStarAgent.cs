@@ -144,7 +144,7 @@ public class GridAStarAgent : MonoBehaviour
         if (target == null) return;
 
         replanTimer += Time.deltaTime;
-        if (replanTimer > 0)
+        if (replanTimer > replanInterval)
         {
             replanTimer = 0f;
             currentPath = FindPath(WorldToGrid(transform.position), WorldToGrid(target.position));
