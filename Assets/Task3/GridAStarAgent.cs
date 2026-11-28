@@ -8,13 +8,13 @@ public class GridAStarAgent : MonoBehaviour
 {
     public enum HeuristicType { Manhattan, Euclidean, Dijkstra }
 
-    [Header("A* Settings")])]
+    [Header("A* Settings")]
     public HeuristicType heuristicType = HeuristicType.Manhattan;
     public Transform target;
     public LayerMask obstacleLayer;
     public int gridHeight = 20;
     public int gridWidth = 20;
-    public float cellSizze = 1f;
+    public float cellSize = 1f;
 
     [Header("Movement/REPLAnning Settings")]
     public float moveSpeed = 5f;
@@ -27,6 +27,15 @@ public class GridAStarAgent : MonoBehaviour
     class Node
     {
         public Vector2Int pos;
-        public float
+        public float gCost, hCost;
+        public float FCost => gCost + hCost;
+        public Node parent;
+
+        public Node(Vector2Int pos) => this.pos = pos;
     }
+
+    Vector2Int WorldToGrid(Vector3 worldPos) => new Vector2Int(Mathf.RoundToInt(worldPos.x / cellSize), Mathf.RoundToInt(worldPos.z / cellSize));
+    Vector3 GridToWorld(Vector2Int gridPos) => new Vector3(gridPos.x * cellSize, transform.position.y, gridPos.y * cellSize);
+    bool InBounds(Vector2Int p) => p.x >= 0 && p.x < gridWidth && p.y >= 0 && p.y < gridHeight;
+    bool IsWalkable(Vector2Int p) => InBounds(p) && !Physics.CheckSohere(GridToWorld(p), cellSize * 0.4f, obstacleLayer);
 }
