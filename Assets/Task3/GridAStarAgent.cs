@@ -87,7 +87,7 @@ public class GridAStarAgent : MonoBehaviour
             {
                 sw.Stop();
                 List<Vector3> path = RetracePath(current); // to do retrace
-                UnityEngine.Debug.Log($"{heuristic}, path legnth: {path.Count}, nodes expaneded: {nodesExpanded}, time taken: {sw.ElapsedMilliseconds:F3}ms");
+                UnityEngine.Debug.Log($"{heuristic}, path legnth: {path.Count}, nodes expaneded: {nodesExpanded}, time taken: {sw.Elapsed.TotalMilliseconds:F3}ms");
                 return path;
             }
 
@@ -121,7 +121,7 @@ public class GridAStarAgent : MonoBehaviour
         }
 
         sw.Stop();
-        UnityEngine.Debug.Log($"{heuristic} found no path, nodes expaneded: {nodesExpanded}, time taken: {sw.ElapsedMilliseconds:F3}ms");
+        UnityEngine.Debug.Log($"{heuristic} found no path, nodes expaneded: {nodesExpanded}, time taken: {sw.Elapsed.TotalMilliseconds:F3}ms");
         return new List<Vector3>();
         }
 
