@@ -87,6 +87,7 @@ public class GridAStarAgent : MonoBehaviour
 
             if (current.pos == goalPos)
             {
+                // compare most recent node with goal pos, stop timers, gets path's length via retrace and outputs stats
                 sw.Stop();
                 List<Vector3> path = RetracePath(current); // to do retrace
                 UnityEngine.Debug.Log($"{heuristic}, path legnth: {path.Count}, nodes expaneded: {nodesExpanded}, time taken: {sw.Elapsed.TotalMilliseconds:F3}ms");
@@ -95,17 +96,17 @@ public class GridAStarAgent : MonoBehaviour
 
             foreach (Vector2Int d in dirs)
             {
-                Vector2Int neighbourPoos = current.pos + d;
-                if (closedSet.Contains(neighbourPoos) || !IsWalkable(neighbourPoos))
+                Vector2Int neighbourPos = current.pos + d;
+                if (closedSet.Contains(neighbourPos) || !IsWalkable(neighbourPos))
                 {
                     continue;
                 }
 
                 float tentativeG = current.gCost + 1f;
-                if (!allNodes.TryGetValue(neighbourPoos, out Node neighbour))
+                if (!allNodes.TryGetValue(neighbourPos, out Node neighbour))
                 {
-                    neighbour = new Node(neighbourPoos) { gCost = Mathf.Infinity };
-                    allNodes[neighbourPoos] = neighbour;
+                    neighbour = new Node(neighbourPos) { gCost = Mathf.Infinity };
+                    allNodes[neighbourPos] = neighbour;
                 }
 
                 if (tentativeG < neighbour.gCost)
@@ -113,7 +114,7 @@ public class GridAStarAgent : MonoBehaviour
 
                     neighbour.parent = current;
                     neighbour.gCost = tentativeG;
-                    neighbour.hCost = GetHeuristic(neighbourPoos, goalPos);
+                    neighbour.hCost = GetHeuristic(neighbourPos, goalPos);
                     if (!openList.Contains(neighbour))
                     {
                         openList.Add(neighbour);
@@ -122,6 +123,7 @@ public class GridAStarAgent : MonoBehaviour
             }
         }
 
+        // if no path has been found, stopwatch stopped and outputs stats
         sw.Stop();
         UnityEngine.Debug.Log($"{heuristic} found no path, nodes expaneded: {nodesExpanded}, time taken: {sw.Elapsed.TotalMilliseconds:F3}ms");
         return new List<Vector3>();
@@ -144,6 +146,7 @@ public class GridAStarAgent : MonoBehaviour
 
     void Update()
     {
+        // on update, increments the timer between replans, checks it hasnt exceeded the interval (if it has, runs FindPath again),
         if (target == null) return;
 
         replanTimer += Time.deltaTime;
