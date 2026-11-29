@@ -21,6 +21,7 @@ public class GridAStarAgent : MonoBehaviour
     private int pathIndex = 0;
     private float replanTimer = 0f;
 
+    // definition of nodes
     class Node
     {
         public Vector2Int pos;
@@ -33,7 +34,7 @@ public class GridAStarAgent : MonoBehaviour
 
 
 
-
+    // helper functions/methods for working with grid based vectors and world based vectors, alongside some checks
     Vector2Int WorldToGrid(Vector3 worldPos) => new Vector2Int(Mathf.RoundToInt(worldPos.x / cellSize), Mathf.RoundToInt(worldPos.z / cellSize));
     Vector3 GridToWorld(Vector2Int gridPos) => new Vector3(gridPos.x * cellSize, transform.position.y, gridPos.y * cellSize);
     bool InBounds(Vector2Int p) => p.x >= 0 && p.x < gridWidth && p.y >= 0 && p.y < gridHeight;
@@ -50,6 +51,7 @@ public class GridAStarAgent : MonoBehaviour
         };
     }
 
+    // method for pathfinding, taking positions of start & goal
     List<Vector3> FindPath(Vector2Int startPos, Vector2Int goalPos)
     {
         Stopwatch sw = Stopwatch.StartNew();
@@ -172,6 +174,7 @@ public class GridAStarAgent : MonoBehaviour
 
     }
     void OnDrawGizmos()
+        // draws a line along the found path
     {
         if (currentPath == null || currentPath.Count < 2) return;
 
