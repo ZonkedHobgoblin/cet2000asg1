@@ -71,6 +71,7 @@ public class GridAStarAgent : MonoBehaviour
         while (openList.Count > 0)
         {
             Node current = openList[0];
+            // pick node with lowest fcost, tie break with hcost
             for (int i = 1; i < openList.Count; i++)
             {
                 if (openList[i].FCost < current.FCost || (openList[i].FCost == current.FCost && openList[i].hCost < current.hCost))
@@ -94,6 +95,7 @@ public class GridAStarAgent : MonoBehaviour
                 return path;
             }
 
+            // check 4 neighbours and update costs if shorter path found
             foreach (Vector2Int d in dirs)
             {
                 Vector2Int neighbourPos = current.pos + d;
@@ -129,6 +131,7 @@ public class GridAStarAgent : MonoBehaviour
         return new List<Vector3>();
         }
 
+        //walk backwards from goal to start via parents and then reverses
         List<Vector3> RetracePath(Node endNode)
         {
             List<Vector3> path = new List<Vector3>();
@@ -146,7 +149,7 @@ public class GridAStarAgent : MonoBehaviour
 
     void Update()
     {
-        // on update, increments the timer between replans, checks it hasnt exceeded the interval (if it has, runs FindPath again),
+        // on update, increments the timer between replans, checks it hasnt exceeded the interval (if it has, runs FindPath again)
         if (target == null) return;
 
         replanTimer += Time.deltaTime;
@@ -176,8 +179,10 @@ public class GridAStarAgent : MonoBehaviour
         }
 
     }
+
+    // draws a line along the found path
     void OnDrawGizmos()
-        // draws a line along the found path
+        
     {
         if (currentPath == null || currentPath.Count < 2) return;
 
