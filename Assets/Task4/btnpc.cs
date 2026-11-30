@@ -81,3 +81,15 @@ public class Blackboard
     public bool isIdle = false;
     public string currentAction = "None";
 }
+
+
+public class Btguard : MonoBehaviour
+{
+    public Blackboard bb = new Blackboard();
+    public Transform[] waypoints;
+    public Transform safepoint;
+    public float patrolspeed = 3.5f;
+    public float chasespeed = 6f;
+    public float viewradius = 12f;
+    public float viewangle
+}
