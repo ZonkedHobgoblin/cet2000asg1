@@ -207,7 +207,20 @@ public class Btguard : MonoBehaviour
         if (safepoint != null && Flatdist(transform.position, safepoint.position) > 0.5f)
         {
             MoveTowards(safepoint.position, chasespeed);
+            return Nodestate.Running;
         }
+        board.health = Mathf.Min(board.maxHealth, board.health + healrate * Time.deltaTime);
+        return board.health >= board.maxHealth ? Nodestate.Succeeded : Nodestate.Running;
+    }
+
+    Nodestate Attack()
+    {
+        board.currentAction = "Attack";
+        if (board.target != null)
+        {
+            Destroy(board.target.gameObject);
+        }
+        return Nodestate.Succeeded;
     }
 
 }
