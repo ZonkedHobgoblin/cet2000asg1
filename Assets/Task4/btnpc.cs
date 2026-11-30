@@ -219,8 +219,31 @@ public class Btguard : MonoBehaviour
         if (board.target != null)
         {
             Destroy(board.target.gameObject);
+            board.target = null;
         }
         return Nodestate.Succeeded;
     }
+
+    Nodestate Chase()
+    {
+        board.currentAction = "Chase";
+        MoveTowards(board.target.position, chasespeed);
+        return Nodestate.Running;
+    }
+
+    Nodestate Idle()
+    {
+        board.currentAction = "Idle";
+        board.idleTimer += Time.deltaTime;
+        if (board.idleTimer >= idledur)
+        {
+            board.idleTimer = 0f;
+            board.isIdle = false;
+            return Nodestate.Succeeded;
+        }
+        return Nodestate.Running;
+    }
+
+    Nodestate
 
 }
