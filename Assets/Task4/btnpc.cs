@@ -42,3 +42,8 @@ public class Sequence : Btnode
     }
 }
 
+public class Inverter : Btnode
+{
+    public Btnode child;
+    public Inverter (Btnode child) => this.child = child;
+}
