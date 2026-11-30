@@ -35,7 +35,10 @@ public class Sequence : Btnode
     {
             foreach (Btnode child in children)
         {
-            Nodes
+            Nodestate result = child.Evaluate();
+            if (result != Nodestate.Succeeded) return result;
         }
+            return Nodestate.Succeeded;
     }
 }
+
