@@ -72,5 +72,11 @@ public class Actionnode : Btnode
 
 public class Blackboard
 {
-
+    public Transform target;
+    public float health = 100f;
+    public float maxHealth = 100f;
+    public int currentWaypoint = 0;
+    public float idleTimer = 0f;
+    public bool isIdle = false;
+    public string currentAction = "None";
 }
