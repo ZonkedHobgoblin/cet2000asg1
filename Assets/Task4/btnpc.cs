@@ -163,24 +163,41 @@ public class Btguard : MonoBehaviour
 
         // updates the current target based on if its occluded and in the FOV/range
 
-        Collider[] hits = Physics.OverlapSphere(transform.position, viewRadius, targetLayer);
+        Collider[] hits = Physics.OverlapSphere(transform.position, viewradius, targetlayer);
         foreach (Collider c in hits)
         {
             Vector3 toTarget = c.transform.position - transform.position;
             toTarget.y = 0;
             float dist = toTarget.magnitude;
 
-            if (Vector3.Angle(transform.forward, toTarget.normalized) < viewAngle * 0.5f)
+            if (Vector3.Angle(transform.forward, toTarget.normalized) < viewangle * 0.5f)
             {
                 if (!Physics.Raycast(transform.position, toTarget.normalized, dist, obstacleLayer))
                 {
                     if (dist < closestDist)
                     {
                         closestDist = dist;
-                        currentTarget = c.transform;
+                        board.target = c.transform;
                     }
                 }
             }
+        }
+    }
+
+    float Flatdist(Vector3 a, Vector3 b)
+    {
+        a.y = b.y = 0;
+        return Vector3.Distance(a, b);
+    }
+
+    void MoveTowards(Vector3 targetPos, float speed)
+    {
+        Vector3 dir = targetPos - transform.position;
+        dir.y = 0;
+        if (dir.sqrMagnitude > 0.01f)
+        {
+            transform.forward = dir.normalized;
+            transform.position += dir.normalized * speed * Time.deltaTime;
         }
     }
 
