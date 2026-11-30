@@ -147,7 +147,21 @@ public class Btguard : MonoBehaviour
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.H))
+        {
+            board.health = Mathf.Max(0, board.health - 40f);
+        }
+        SenseTarget(); // placehplder
+        main_node.Evaluate();
+    }
 
+    void SenseTarget()
+    {
+        board.target = null;
+        float closestDist = Mathf.Infinity;
+
+        Collider[] hits = Physics.OveralpSphere(transform.position, viewradius, targetlayer);
+        for each
     }
 
 
