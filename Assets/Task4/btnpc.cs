@@ -56,4 +56,14 @@ public class Inverter : Btnode
     }
 }
 
-public
+public class Conditionnode : Btnode
+{
+    private Func<bool> check;
+    public Conditionnode (Func<bool> check) => this.check = check;
+    public override Nodestate Evaluate() => check() ? Nodestate.Succeeded : Nodestate.Fail;
+}
+
+public class Actionnode : Btnode
+{
+    private Func<Nd>
+}
