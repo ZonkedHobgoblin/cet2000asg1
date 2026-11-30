@@ -28,5 +28,14 @@ public class Selector : Btnode
 
 public class Sequence : Btnode
 {
+    private List<Btnode> children;
+    public Sequence(List<Btnode> children) => this.children=children;
 
+    public override Nodestate Evaluate()
+    {
+            foreach (Btnode child in children)
+        {
+            Nodes
+        }
+    }
 }
