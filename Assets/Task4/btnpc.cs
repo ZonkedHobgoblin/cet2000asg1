@@ -104,7 +104,7 @@ public class Btguard : MonoBehaviour
 
     void Start()
     {
-        BuildTree()
+        BuildTree();
     }
 
     void BuildTree()
@@ -201,5 +201,13 @@ public class Btguard : MonoBehaviour
         }
     }
 
+    Nodestate Retreatheal()
+    {
+        board.currentAction = "Reteating/Healiing";
+        if (safepoint != null && Flatdist(transform.position, safepoint.position) > 0.5f)
+        {
+            MoveTowards(safepoint.position, chasespeed);
+        }
+    }
 
 }
