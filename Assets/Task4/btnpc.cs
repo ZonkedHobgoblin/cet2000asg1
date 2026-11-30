@@ -22,5 +22,11 @@ public class Selector : Btnode
             Nodestate result = child.Evaluate();
             if (result != Nodestate.Fail) return result;
         }
+        return Nodestate.Fail;
     }
+}
+
+public class Sequence : Btnode
+{
+
 }
