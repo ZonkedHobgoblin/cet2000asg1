@@ -108,10 +108,32 @@ public class Btguard : MonoBehaviour
 
     void BuildTree()
     {
-        Sequence retreatSeq = new Sequence(new List<Btnode> < Btnode >)
+        Sequence retreatSeq = new Sequence(new List<Btnode>
         {
             new Conditionnode(() => board.health <= healthreshold),
             new Actionnode(Retreatheal) // to do reatrathael
         });
+
+        Sequence attackSeq = new Sequence(new List<Btnode>
+        {
+            new Conditionnode(() => board.target != null && Flatdist(transform.position, board.target.position) <= attackrange), // to do
+            new Actionnode(Attack)
+        });
+
+        Sequence combatSeq = new Sequence(new List<Btnode>
+        {
+            new Inverter(new Conditionnode(() => board.target == null)),
+            new Selector(new List<Btnode>
+            {
+                attackSeq,
+                new Actionnode(Chase)
+            })
+        });
+
+
+
+
+
+
     }
 }
