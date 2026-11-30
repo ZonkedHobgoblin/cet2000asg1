@@ -6,83 +6,6 @@ using static fsm_npc;
 public enum Nodestate {  Running, Succeeded, Fail };
 
 
-public abstract class Btnode
-{
-    public abstract Nodestate Evaluate(); 
-}
-
-public class Selector : Btnode
-{
-    private List<Btnode> children;
-    public Selector (List<Btnode> children) => this.children = children;
-
-    public override Nodestate Evaluate()
-    {
-        foreach (Btnode child in children)
-        {
-            Nodestate result = child.Evaluate();
-            if (result != Nodestate.Fail) return result;
-        }
-        return Nodestate.Fail;
-    }
-}
-
-public class Sequence : Btnode
-{
-    private List<Btnode> children;
-    public Sequence(List<Btnode> children) => this.children=children;
-
-    public override Nodestate Evaluate()
-    {
-            foreach (Btnode child in children)
-        {
-            Nodestate result = child.Evaluate();
-            if (result != Nodestate.Succeeded) return result;
-        }
-            return Nodestate.Succeeded;
-    }
-}
-
-public class Inverter : Btnode
-{
-    private Btnode child;
-    public Inverter (Btnode child) => this.child = child;
-
-    public override Nodestate Evaluate()
-    {
-        Nodestate result = child.Evaluate();
-        if (result == Nodestate.Succeeded) return Nodestate.Succeeded;
-        if (result == Nodestate.Fail) return Nodestate.Fail;
-        return Nodestate.Running;
-    }
-}
-
-public class Conditionnode : Btnode
-{
-    private Func<bool> check;
-    public Conditionnode (Func<bool> check) => this.check = check;
-    public override Nodestate Evaluate() => check() ? Nodestate.Succeeded : Nodestate.Fail;
-}
-
-public class Actionnode : Btnode
-{
-    private Func<Nodestate> action;
-    public Actionnode(Func<Nodestate> action) => this.action = action;
-    public override Nodestate Evaluate() => action()
-}
-
-[Serializable]
-public class Blackboard
-{
-    public Transform target;
-    public float health = 100f;
-    public float maxHealth = 100f;
-    public int currentWaypoint = 0;
-    public float idleTimer = 0f;
-    public bool isIdle = false;
-    public string currentAction = "None";
-}
-
 
 public class Btguard : MonoBehaviour
 {
@@ -285,12 +208,91 @@ public class Btguard : MonoBehaviour
             Debug.DrawLine(transform.position, waypoints[board.currentWaypoint].position, Color.green);
         }
 
-        #if UNITY_EDITOR
-                UnityEditor.Handles.Label(
-                    transform.position + Vector3.up * 2f,
-                    $"Action: {board.currentAction}\nHealth: {board.health}\nTarget: {(board.target == null ? "None" : "Found")}"
-                );
-        #endif
+#if UNITY_EDITOR
+        UnityEditor.Handles.Label(
+            transform.position + Vector3.up * 2f,
+            $"Action: {board.currentAction}\nHealth: {board.health}\nTarget: {(board.target == null ? "None" : "Found")}"
+        );
+#endif
     }
 
+}
+
+
+
+public abstract class Btnode
+{
+    public abstract Nodestate Evaluate(); 
+}
+
+public class Selector : Btnode
+{
+    private List<Btnode> children;
+    public Selector (List<Btnode> children) => this.children = children;
+
+    public override Nodestate Evaluate()
+    {
+        foreach (Btnode child in children)
+        {
+            Nodestate result = child.Evaluate();
+            if (result != Nodestate.Fail) return result;
+        }
+        return Nodestate.Fail;
+    }
+}
+
+public class Sequence : Btnode
+{
+    private List<Btnode> children;
+    public Sequence(List<Btnode> children) => this.children=children;
+
+    public override Nodestate Evaluate()
+    {
+            foreach (Btnode child in children)
+        {
+            Nodestate result = child.Evaluate();
+            if (result != Nodestate.Succeeded) return result;
+        }
+            return Nodestate.Succeeded;
+    }
+}
+
+public class Inverter : Btnode
+{
+    private Btnode child;
+    public Inverter (Btnode child) => this.child = child;
+
+    public override Nodestate Evaluate()
+    {
+        Nodestate result = child.Evaluate();
+        if (result == Nodestate.Succeeded) return Nodestate.Succeeded;
+        if (result == Nodestate.Fail) return Nodestate.Fail;
+        return Nodestate.Running;
+    }
+}
+
+public class Conditionnode : Btnode
+{
+    private Func<bool> check;
+    public Conditionnode (Func<bool> check) => this.check = check;
+    public override Nodestate Evaluate() => check() ? Nodestate.Succeeded : Nodestate.Fail;
+}
+
+public class Actionnode : Btnode
+{
+    private Func<Nodestate> action;
+    public Actionnode(Func<Nodestate> action) => this.action = action;
+    public override Nodestate Evaluate() => action();
+}
+
+[Serializable]
+public class Blackboard
+{
+    public Transform target;
+    public float health = 100f;
+    public float maxHealth = 100f;
+    public int currentWaypoint = 0;
+    public float idleTimer = 0f;
+    public bool isIdle = false;
+    public string currentAction = "None";
 }
