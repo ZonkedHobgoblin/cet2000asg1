@@ -259,4 +259,38 @@ public class Btguard : MonoBehaviour
         return Nodestate.Running;
     }
 
+
+    private void OnDrawGizmos()
+    {
+        // draw FOV & attack range, line to waypoint and display states as text
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, viewRadius);
+
+        Vector3 leftDir = Quaternion.Euler(0, -viewAngle * 0.5f, 0) * transform.forward;
+        Vector3 rightDir = Quaternion.Euler(0, viewAngle * 0.5f, 0) * transform.forward;
+        Gizmos.DrawLine(transform.position, transform.position + leftDir * viewRadius);
+        Gizmos.DrawLine(transform.position, transform.position + rightDir * viewRadius);
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
+
+        if (currentTarget != null)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawLine(transform.position, currentTarget.position);
+        }
+
+        if (currentState == NPCState.Patrol && patrolPoints.Length > 0)
+        {
+            Debug.DrawLine(transform.position, patrolPoints[currentWaypoint].position, Color.green);
+        }
+
+        #if UNITY_EDITOR
+                UnityEditor.Handles.Label(
+                    transform.position + Vector3.up * 2f,
+                    $"State: {currentState}\nTarget: {targetStatus}"
+                );
+        #endif
+    }
+
 }
