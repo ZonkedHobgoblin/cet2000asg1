@@ -264,31 +264,31 @@ public class Btguard : MonoBehaviour
     {
         // draw FOV & attack range, line to waypoint and display states as text
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, viewRadius);
+        Gizmos.DrawWireSphere(transform.position, viewradius);
 
-        Vector3 leftDir = Quaternion.Euler(0, -viewAngle * 0.5f, 0) * transform.forward;
-        Vector3 rightDir = Quaternion.Euler(0, viewAngle * 0.5f, 0) * transform.forward;
-        Gizmos.DrawLine(transform.position, transform.position + leftDir * viewRadius);
-        Gizmos.DrawLine(transform.position, transform.position + rightDir * viewRadius);
+        Vector3 leftDir = Quaternion.Euler(0, -viewangle * 0.5f, 0) * transform.forward;
+        Vector3 rightDir = Quaternion.Euler(0, viewangle * 0.5f, 0) * transform.forward;
+        Gizmos.DrawLine(transform.position, transform.position + leftDir * viewradius);
+        Gizmos.DrawLine(transform.position, transform.position + rightDir * viewradius);
 
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
+        Gizmos.DrawWireSphere(transform.position, attackrange);
 
-        if (currentTarget != null)
+        if (board.target != null)
         {
             Gizmos.color = Color.green;
-            Gizmos.DrawLine(transform.position, currentTarget.position);
+            Gizmos.DrawLine(transform.position, board.target.position);
         }
 
-        if (currentState == NPCState.Patrol && patrolPoints.Length > 0)
+        if (board.currentAction == "Patrol" && waypoints.Length > 0)
         {
-            Debug.DrawLine(transform.position, patrolPoints[currentWaypoint].position, Color.green);
+            Debug.DrawLine(transform.position, waypoints[board.currentWaypoint].position, Color.green);
         }
 
         #if UNITY_EDITOR
                 UnityEditor.Handles.Label(
                     transform.position + Vector3.up * 2f,
-                    $"State: {currentState}\nTarget: {targetStatus}"
+                    $"Action: {board.currentAction}\nHealth: {board.health}\nTarget: {(board.target == null ? "None" : "Found")}"
                 );
         #endif
     }
