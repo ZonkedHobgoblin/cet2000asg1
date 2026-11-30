@@ -30,8 +30,10 @@ public class Btguard : MonoBehaviour
         BuildTree();
     }
 
+    // builds behaviour tree: retreat > combat > idle > patrol for prioirty
     void BuildTree()
     {
+        // health low = go to safe point
         Sequence retreatSeq = new Sequence(new List<Btnode>
         {
             new Conditionnode(() => board.health <= healthreshold),
@@ -44,6 +46,7 @@ public class Btguard : MonoBehaviour
             new Actionnode(Attack)
         });
 
+        // checks if target exists, then attacks or chases
         Sequence combatSeq = new Sequence(new List<Btnode>
         {
             new Inverter(new Conditionnode(() => board.target == null)),
@@ -53,6 +56,7 @@ public class Btguard : MonoBehaviour
                 new Actionnode(Chase)
             })
         });
+
 
         Sequence idleSeq = new Sequence(new List<Btnode>
         {
@@ -69,6 +73,7 @@ public class Btguard : MonoBehaviour
         });
     }
 
+    // h key damages npc (to show off retreat), also calls sense to find target and ticks tree
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.H))
@@ -107,12 +112,14 @@ public class Btguard : MonoBehaviour
         }
     }
 
+    // ignore y axis
     float Flatdist(Vector3 a, Vector3 b)
     {
         a.y = b.y = 0;
         return Vector3.Distance(a, b);
     }
 
+    
     void MoveTowards(Vector3 targetPos, float speed)
     {
         Vector3 dir = targetPos - transform.position;
@@ -124,6 +131,7 @@ public class Btguard : MonoBehaviour
         }
     }
 
+    // run to safe point and regen health
     Nodestate Retreatheal()
     {
         board.currentAction = "Reteating/Healiing";
@@ -136,6 +144,7 @@ public class Btguard : MonoBehaviour
         return board.health >= board.maxHealth ? Nodestate.Succeeded : Nodestate.Running;
     }
 
+    // destroys target, clears ref
     Nodestate Attack()
     {
         board.currentAction = "Attack";
@@ -154,6 +163,7 @@ public class Btguard : MonoBehaviour
         return Nodestate.Running;
     }
 
+    // waits at waypoint for duration
     Nodestate Idle()
     {
         board.currentAction = "Idle";
@@ -167,6 +177,7 @@ public class Btguard : MonoBehaviour
         return Nodestate.Running;
     }
 
+    // walks between waypoints, goes idle when arrives at one
     Nodestate Patrol()
     {
         board.currentAction = "Patrol";
@@ -182,7 +193,7 @@ public class Btguard : MonoBehaviour
         return Nodestate.Running;
     }
 
-
+    // to show npc fov / stats / target (taken from task2)
     private void OnDrawGizmos()
     {
         // draw FOV & attack range, line to waypoint and display states as text
@@ -220,11 +231,13 @@ public class Btguard : MonoBehaviour
 
 
 
+// base node class for custom framework
 public abstract class Btnode
 {
     public abstract Nodestate Evaluate(); 
 }
 
+// runs children in order til one succedds or is running
 public class Selector : Btnode
 {
     private List<Btnode> children;
@@ -241,6 +254,7 @@ public class Selector : Btnode
     }
 }
 
+// runs children in order til one fails or is running
 public class Sequence : Btnode
 {
     private List<Btnode> children;
@@ -257,6 +271,7 @@ public class Sequence : Btnode
     }
 }
 
+// flips succed and fail around
 public class Inverter : Btnode
 {
     private Btnode child;
@@ -271,6 +286,7 @@ public class Inverter : Btnode
     }
 }
 
+// leaf nodes via func so no seperate class needed for every action
 public class Conditionnode : Btnode
 {
     private Func<bool> check;
@@ -285,6 +301,7 @@ public class Actionnode : Btnode
     public override Nodestate Evaluate() => action();
 }
 
+// stores shared data all nodes can modify
 [Serializable]
 public class Blackboard
 {
