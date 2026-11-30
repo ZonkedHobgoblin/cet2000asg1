@@ -2,17 +2,25 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 
-public class btnpc : MonoBehaviour
-{
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+public enum Nodestate {  Running, Succeeded, Fail };
 
-    // Update is called once per frame
-    void Update()
+
+public abstract class Btnode
+{
+    public abstract Nodestate Evaluate(); 
+}
+
+public class Selector : Btnode
+{
+    private List<Btnode> children;
+    public Selector (List<Btnode> children) => this.children = children;
+
+    public override Nodestate Evaluate()
     {
-        
+        foreach (Btnode child in children)
+        {
+            Nodestate result = child.Evaluate();
+            if (result != Nodestate.Fail) return result;
+        }
     }
 }
