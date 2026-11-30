@@ -65,5 +65,12 @@ public class Conditionnode : Btnode
 
 public class Actionnode : Btnode
 {
-    private Func<Nd>
+    private Func<Nodestate> action;
+    public Actionnode(Func<Nodestate> action) => this.action = action;
+    public override Nodestate Evaluate() => action()
+}
+
+public class Blackboard
+{
+
 }
