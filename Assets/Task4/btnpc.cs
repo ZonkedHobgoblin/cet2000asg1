@@ -70,6 +70,7 @@ public class Actionnode : Btnode
     public override Nodestate Evaluate() => action()
 }
 
+[Serializable]
 public class Blackboard
 {
     public Transform target;
