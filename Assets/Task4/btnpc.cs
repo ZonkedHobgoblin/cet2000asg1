@@ -91,5 +91,18 @@ public class Btguard : MonoBehaviour
     public float patrolspeed = 3.5f;
     public float chasespeed = 6f;
     public float viewradius = 12f;
-    public float viewangle
+    public float viewangle = 120f;
+    public float attackrange = 1.8f;
+    public float idledur = 2f;
+    public float healthreshold = 35f;
+    public float healrate = 25f;
+    public LayerMask targetlayer;
+    public LayerMask obstacleLayer;
+
+    private Btnode main_node;
+
+    void Start()
+    {
+        BuildTree()
+    }
 }
