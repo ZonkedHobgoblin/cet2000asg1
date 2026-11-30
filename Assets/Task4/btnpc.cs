@@ -130,10 +130,25 @@ public class Btguard : MonoBehaviour
             })
         });
 
+        Sequence idleSeq = new Sequence(new List<Btnode>
+        {
+            new Conditionnode(() => board.isIdle),
+            new Actionnode (Idle)
+        });
 
+        main_node = new Selector(new List<Btnode>
+        {
+            retreatSeq,
+            combatSeq,
+            idleSeq,
+            new Actionnode(Patrol)
+        });
+    }
 
-
-
+    void Update()
+    {
 
     }
+
+
 }
