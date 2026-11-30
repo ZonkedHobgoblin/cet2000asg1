@@ -44,6 +44,16 @@ public class Sequence : Btnode
 
 public class Inverter : Btnode
 {
-    public Btnode child;
+    private Btnode child;
     public Inverter (Btnode child) => this.child = child;
+
+    public override Nodestate Evaluate()
+    {
+        Nodestate result = child.Evaluate();
+        if (result == Nodestate.Succeeded) return Nodestate.Succeeded;
+        if (result == Nodestate.Fail) return Nodestate.Fail;
+        return Nodestate.Running;
+    }
 }
+
+public
