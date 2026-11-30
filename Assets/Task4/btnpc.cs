@@ -244,6 +244,17 @@ public class Btguard : MonoBehaviour
         return Nodestate.Running;
     }
 
-    Nodestate
+    Nodestate Patrol()
+    {
+        board.currentAction = "Patrol";
+        if (waypoints.Length == 0) return Nodestate.Fail;
+        Vector3 waypoint = waypoints[board.currentWaypoint].position;
+        MoveTowards(waypoint, patrolspeed);
+
+        if (Flatdist(transform.position, waypoint) < 0.5f)
+        {
+
+        }
+    }
 
 }
