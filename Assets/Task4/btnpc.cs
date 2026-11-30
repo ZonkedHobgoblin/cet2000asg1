@@ -265,8 +265,8 @@ public class Inverter : Btnode
     public override Nodestate Evaluate()
     {
         Nodestate result = child.Evaluate();
-        if (result == Nodestate.Succeeded) return Nodestate.Succeeded;
-        if (result == Nodestate.Fail) return Nodestate.Fail;
+        if (result == Nodestate.Succeeded) return Nodestate.Fail; 
+        if (result == Nodestate.Fail) return Nodestate.Succeeded;
         return Nodestate.Running;
     }
 }
