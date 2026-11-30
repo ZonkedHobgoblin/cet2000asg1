@@ -1,6 +1,7 @@
-using UnityEngine;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
+using static fsm_npc;
 
 public enum Nodestate {  Running, Succeeded, Fail };
 
@@ -160,8 +161,27 @@ public class Btguard : MonoBehaviour
         board.target = null;
         float closestDist = Mathf.Infinity;
 
-        Collider[] hits = Physics.OveralpSphere(transform.position, viewradius, targetlayer);
-        for each
+        // updates the current target based on if its occluded and in the FOV/range
+
+        Collider[] hits = Physics.OverlapSphere(transform.position, viewRadius, targetLayer);
+        foreach (Collider c in hits)
+        {
+            Vector3 toTarget = c.transform.position - transform.position;
+            toTarget.y = 0;
+            float dist = toTarget.magnitude;
+
+            if (Vector3.Angle(transform.forward, toTarget.normalized) < viewAngle * 0.5f)
+            {
+                if (!Physics.Raycast(transform.position, toTarget.normalized, dist, obstacleLayer))
+                {
+                    if (dist < closestDist)
+                    {
+                        closestDist = dist;
+                        currentTarget = c.transform;
+                    }
+                }
+            }
+        }
     }
 
 
