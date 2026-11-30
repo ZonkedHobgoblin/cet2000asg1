@@ -85,7 +85,7 @@ public class Blackboard
 
 public class Btguard : MonoBehaviour
 {
-    public Blackboard bb = new Blackboard();
+    public Blackboard board = new Blackboard();
     public Transform[] waypoints;
     public Transform safepoint;
     public float patrolspeed = 3.5f;
@@ -104,5 +104,14 @@ public class Btguard : MonoBehaviour
     void Start()
     {
         BuildTree()
+    }
+
+    void BuildTree()
+    {
+        Sequence retreatSeq = new Sequence(new List<Btnode> < Btnode >)
+        {
+            new Conditionnode(() => board.health <= healthreshold),
+            new Actionnode(Retreatheal) // to do reatrathael
+        });
     }
 }
