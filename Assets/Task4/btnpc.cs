@@ -253,8 +253,10 @@ public class Btguard : MonoBehaviour
 
         if (Flatdist(transform.position, waypoint) < 0.5f)
         {
-
+            board.currentWaypoint = (board.currentWaypoint + 1) % waypoints.Length;
+            board.isIdle = true;
         }
+        return Nodestate.Running;
     }
 
 }
